@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    container_name: finance_bot
+    command: python main.py
+    restart: always
+    volumes:
+      - ./expenses.db:/app/expenses.db
+      # Map the whole folder so you can edit code live
+      - ./:/app 
+
+  dashboard:
+    build: .
+    container_name: finance_dashboard
+    command: streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0
+    restart: always
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./expenses.db:/app/expenses.db
+      - ./:/app

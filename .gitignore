@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+expense_bot.py
+expenses_bot.py
+expenses.db
+test.py
+
+# Virtual Environments (Packages)
+venv/
+env/
+.venv/
+
+# Environment Variables (Secrets)
+.env
+.env.local
+
+# IDE settings (Optional but recommended)
+.vscode/
+.idea/
+.DS_Store
